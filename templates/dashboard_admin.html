@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-danger">Admin Dashboard</h2>
+        <span class="badge bg-dark">IT Manager Mode</span>
+    </div>
+
+    <div class="card shadow-sm mb-5 border-primary">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">All Employee Tickets</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Reported By</th>
+                        <th>Issue</th>
+                        <th>Priority</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ticket in tickets %}
+                    <tr>
+                        <td>#{{ ticket.id }}</td>
+                        <td><i class="fas fa-user"></i> {{ ticket.author.username }}</td>
+                        <td>
+                            <strong>{{ ticket.title }}</strong><br>
+                            <small class="text-muted">{{ ticket.description }}</small>
+                        </td>
+                        <td>
+                            {% if ticket.priority == 'High' %}
+                                <span class="badge bg-danger">High</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ ticket.priority }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if ticket.status == 'Open' %}
+                                <a href="/resolve_ticket/{{ ticket.id }}" class="btn btn-sm btn-success">
+                                    <i class="fas fa-check"></i> Mark Resolved
+                                </a>
+                            {% else %}
+                                <button class="btn btn-sm btn-secondary" disabled>
+                                    <i class="fas fa-lock"></i> Resolved
+                                </button>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5" class="text-center">No tickets found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-danger">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0">User Directory</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.username }}</td>
+                        <td>
+                            {% if user.role == 'admin' %}
+                                <span class="badge bg-dark">Manager</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Employee</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if user.id != current_user.id %}
+                                <a href="/delete_user/{{ user.id }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this user?');">Remove</a>
+                            {% else %}
+                                <small class="text-muted">Current User</small>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Employee Dashboard</h2>
+        <a href="/create_ticket" class="btn btn-primary shadow">
+            <i class="fas fa-plus"></i> Create New Ticket
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">My Support Tickets</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th style="width: 50%;">Issue</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Resolved By</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ticket in tickets %}
+                    <tr>
+                        <td>#{{ ticket.id }}</td>
+                        <td>
+                            <strong>{{ ticket.title }}</strong><br>
+                            <small class="text-muted">{{ ticket.description }}</small>
+                        </td>
+                        <td>
+                            {% if ticket.priority == 'High' %}
+                                <span class="badge bg-danger">High</span>
+                            {% elif ticket.priority == 'Medium' %}
+                                <span class="badge bg-warning text-dark">Medium</span>
+                            {% else %}
+                                <span class="badge bg-info text-dark">Low</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if ticket.status == 'Open' %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            {% else %}
+                                <span class="badge bg-success">Resolved</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if ticket.resolved_by %}
+                                <span class="text-success"><i class="fas fa-check-circle"></i> {{ ticket.resolved_by }}</span>
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">
+                            <i class="fas fa-check-circle fa-2x mb-2"></i><br>
+                            You have no open tickets. Great job!
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

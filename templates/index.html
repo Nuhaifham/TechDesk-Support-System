@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row align-items-center py-5">
+    <div class="col-lg-6">
+        <h1 class="display-4 fw-bold lh-1 mb-3">IT Support, <br> Simplified.</h1>
+        <p class="lead text-muted">Stop using email for IT issues. TechDesk tracks, prioritizes, and resolves tickets in real-time. The modern solution for modern teams.</p>
+        <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+            {% if current_user.is_authenticated %}
+                <a href="/dashboard" class="btn btn-primary btn-lg px-4 me-md-2">Go to Dashboard</a>
+            {% else %}
+                <a href="/login" class="btn btn-primary btn-lg px-4 me-md-2">Employee Login</a>
+                <button type="button" class="btn btn-outline-secondary btn-lg px-4">Learn More</button>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-lg-6 text-center">
+        <img src="https://img.freepik.com/premium-vector/support-blue-concept-with-people-scene-cartoon-design-two-employees-support-center_198565-3161.jpg?w=2000" 
+             class="d-block mx-lg-auto img-fluid rounded shadow-lg" alt="Tech Support" width="700" height="500" loading="lazy">
+    </div>
+</div>
+
+<div class="row mt-5 text-center">
+    <div class="col-md-4">
+        <div class="p-3">
+            <i class="fas fa-bolt fa-3x text-warning mb-3"></i>
+            <h3>Fast Resolution</h3>
+            <p>Prioritize tickets based on urgency. Never miss a critical issue again.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="p-3">
+            <i class="fas fa-lock fa-3x text-success mb-3"></i>
+            <h3>Secure Access</h3>
+            <p>Role-Based Access Control ensures data privacy for admins and staff.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="p-3">
+            <i class="fas fa-cloud fa-3x text-info mb-3"></i>
+            <h3>Cloud Ready</h3>
+            <p>Built with Python and lightweight databases for easy cloud deployment.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
